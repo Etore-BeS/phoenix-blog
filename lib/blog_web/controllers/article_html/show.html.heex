@@ -1,0 +1,32 @@
+<h1>
+    <%= @article.title %>
+</h1>
+
+<p><%= @article.body %></p>
+
+<a> </a>
+
+<ul>
+    <li>
+        <.link navigate={~p"/articles/#{@article}/edit"}>Edit</.link>
+    </li>
+    <li>
+        <.link navigate={~p"/articles/"}>Home</.link>
+    </li>
+    <li>
+        <.link href={~p"/articles/#{@article}"} method="delete" data-confirm="Are you sure?">
+          Delete
+        </.link>
+    </li>
+</ul>
+
+<h2 class="text-md text-brand">
+    Comments
+</h2>
+<%= for comment <- @article.comments do %>
+    <._comment comment={comment} />
+<% end %>
+
+<p>
+    <._form comment_changeset={@comment_changeset} article={@article} />
+</p>
